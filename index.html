@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stream Buffer &amp; Hardware Decoder Optimizer (TiviMate, Firestick, Smart TV)</title>
+  <meta name="description" content="Free online calculator to configure optimal buffer size (ms), HW+ video decoder, HLS vs MPEG-TS protocol, and DNS settings for smooth 4K live streaming.">
+  <style>
+    :root {
+      --primary: #00d2ff;
+      --secondary: #3a7bd5;
+      --bg: #0b1120;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 32px 16px; display: flex; justify-content: center; min-height: 100vh; align-items: flex-start; }
+    .calculator-container {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 720px;
+      width: 100%;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+    }
+    .header { text-align: center; margin-bottom: 24px; }
+    .header h1 { font-size: 1.65rem; color: #fff; margin-bottom: 8px; }
+    .header h1 span { color: var(--primary); }
+    .header p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .input-group { display: flex; flex-direction: column; gap: 6px; }
+    .input-group label { font-size: 0.82rem; font-weight: 600; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.5px; }
+    select {
+      background: #0f172a; border: 1px solid #475569; color: #fff;
+      padding: 12px; border-radius: 8px; font-size: 0.95rem; outline: none;
+    }
+    select:focus { border-color: var(--primary); }
+    .btn-submit {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: #fff; border: none; width: 100%; padding: 14px; border-radius: 8px;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    .results-panel {
+      margin-top: 24px; background: #0f172a; border: 1px solid #334155;
+      border-radius: 12px; padding: 20px; display: none;
+    }
+    .results-title { color: var(--primary); font-size: 1.08rem; margin-bottom: 14px; font-weight: 700; }
+    .result-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #1e293b; font-size: 0.92rem; }
+    .result-row:last-child { border-bottom: none; }
+    .result-label { color: var(--muted); }
+    .result-val { color: #fff; font-weight: 600; text-align: right; }
+    .highlight-green { color: var(--accent); }
+    .cta-box {
+      margin-top: 20px; padding: 16px; background: rgba(16, 185, 129, 0.09);
+      border: 1px dashed var(--accent); border-radius: 8px; text-align: center;
+    }
+    .cta-box p { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 12px; line-height: 1.5; }
+    .cta-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .cta-btn {
+      display: inline-block; background: var(--accent); color: #0f172a;
+      text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 6px; font-size: 0.9rem;
+    }
+    .cta-btn.secondary { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+    .footer-links { margin-top: 22px; text-align: center; font-size: 0.85rem; color: var(--muted); }
+    .footer-links a { color: var(--primary); text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+  <div class="calculator-container">
+    <div class="header">
+      <h1><span>Stream Optimizer:</span> Buffer &amp; Decoder Calculator</h1>
+      <p>Compute optimal player buffer size (ms), HW+ decoder mode, HLS vs MPEG-TS format, and DNS settings for lag-free 4K 60FPS playback.</p>
+    </div>
+
+    <form id="optimizerForm">
+      <div class="form-grid">
+        <div class="input-group">
+          <label for="device">Streaming Device</label>
+          <select id="device" required>
+            <option value="firestick_4k">Amazon Firestick 4K / 4K Max</option>
+            <option value="firestick_basic">Firestick Lite / Basic / Gen 2</option>
+            <option value="shield">Nvidia Shield TV / Pro</option>
+            <option value="samsung_tizen">Samsung Smart TV (Tizen)</option>
+            <option value="lg_webos">LG OLED / Smart TV (WebOS)</option>
+            <option value="apple_tv">Apple TV 4K</option>
+            <option value="android_box">Generic Android Box / Google TV</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="app">Player Application</label>
+          <select id="app" required>
+            <option value="tivimate">TiviMate (Premium / Free)</option>
+            <option value="smarters">IPTV Smarters Pro</option>
+            <option value="ibo">IBO Player</option>
+            <option value="xciptv">XCIPTV</option>
+            <option value="nanomid">Nanomid Player</option>
+            <option value="gse">GSE Smart IPTV</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="speed">Broadband Download Speed</label>
+          <select id="speed" required>
+            <option value="under_20">Under 20 Mbps</option>
+            <option value="20_50" selected>20 - 50 Mbps (Standard Fiber)</option>
+            <option value="50_100">50 - 100 Mbps (High Speed)</option>
+            <option value="over_100">100+ Mbps (Gigabit Fiber)</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="connection">Connection Medium</label>
+          <select id="connection" required>
+            <option value="wifi_5g">Wi-Fi (5.0 GHz Band)</option>
+            <option value="wifi_24g">Wi-Fi (2.4 GHz Band)</option>
+            <option value="ethernet">Direct Ethernet Cable (LAN)</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn-submit">Compute Optimal Stream Configuration</button>
+    </form>
+
+    <div class="results-panel" id="resultsPanel">
+      <div class="results-title">Recommended Technical Parameters</div>
+      <div class="result-row"><span class="result-label">Recommended Buffer Size</span><span class="result-val highlight-green" id="resBuffer">Large (5000ms)</span></div>
+      <div class="result-row"><span class="result-label">Video Decoder Mode</span><span class="result-val" id="resDecoder">Hardware Acceleration (HW+)</span></div>
+      <div class="result-row"><span class="result-label">Audio Engine</span><span class="result-val" id="resAudio">OpenSL ES / Raw Bitstream</span></div>
+      <div class="result-row"><span class="result-label">Stream Protocol Preference</span><span class="result-val" id="resFormat">HLS (.m3u8)</span></div>
+      <div class="result-row"><span class="result-label">Optimal DNS Resolver</span><span class="result-val highlight-green">Cloudflare (1.1.1.1 / 1.0.0.1)</span></div>
+
+      <div class="cta-box">
+        <p><strong>Need step-by-step buffering troubleshooting or anti-freeze benchmarks?</strong><br>Explore the full player calibration guide and live streaming stability tests.</p>
+        <div class="cta-links">
+          <a href="https://smartflixiptv.us/iptv-buffer-calculator/" class="cta-btn">Open Web Calculator &rarr;</a>
+          <a href="https://smartflixiptv.us/how-to-fix-iptv-buffering-freezing/" class="cta-btn secondary">Buffering Fix Guide</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      Resources:
+      <a href="https://smartflixiptv.us/tivimate-buffer-settings-fix/">TiviMate Buffer Guide</a> &middot;
+      <a href="https://smartflixiptv.us/smartiflix/">Smartiflix Official Platform</a> &middot;
+      <a href="https://smartflixiptv.us/best-iptv-2027/">Best IPTV 2027 Benchmarks</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('optimizerForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var device = document.getElementById('device').value;
+      var speed = document.getElementById('speed').value;
+      var conn = document.getElementById('connection').value;
+      var buffer = 'Large (5000ms)';
+      var format = 'HLS (.m3u8) - Balanced Stability';
+      var decoder = 'Hardware (HW+) - 4K 60FPS Enabled';
+      if (speed === 'under_20' || conn === 'wifi_24g') {
+        buffer = 'Very Large (7000ms - 10000ms)';
+        format = 'HLS (.m3u8) - Adaptive Packet Recovery';
+      } else if (speed === 'over_100' && conn === 'ethernet') {
+        buffer = 'Small / Normal (1000ms - 2000ms)';
+        format = 'MPEG-TS (.ts) - Ultra-Low Live Latency';
+      }
+      if (device === 'firestick_basic') {
+        decoder = 'Hardware (HW) - Standard 720p/1080p Profile';
+      }
+      document.getElementById('resBuffer').textContent = buffer;
+      document.getElementById('resDecoder').textContent = decoder;
+      document.getElementById('resFormat').textContent = format;
+      var panel = document.getElementById('resultsPanel');
+      panel.style.display = 'block';
+      panel.scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
